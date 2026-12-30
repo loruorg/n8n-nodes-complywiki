@@ -11,10 +11,7 @@
 			"name": "Note",
 			"type": "n8n-nodes-base.stickyNote",
 			"typeVersion": 1,
-			"position": [
-				0,
-				-240
-			]
+			"position": [0, -240]
 		},
 		{
 			"parameters": {},
@@ -22,10 +19,7 @@
 			"name": "Run by hand",
 			"type": "n8n-nodes-base.manualTrigger",
 			"typeVersion": 1,
-			"position": [
-				0,
-				0
-			]
+			"position": [0, 0]
 		},
 		{
 			"parameters": {
@@ -39,10 +33,7 @@
 			"name": "SOC 2 checklist",
 			"type": "n8n-nodes-complywiki.complyWiki",
 			"typeVersion": 1,
-			"position": [
-				220,
-				0
-			]
+			"position": [220, 0]
 		},
 		{
 			"parameters": {
@@ -67,10 +58,7 @@
 			"name": "Create issue",
 			"type": "n8n-nodes-base.jira",
 			"typeVersion": 1,
-			"position": [
-				440,
-				0
-			],
+			"position": [440, 0],
 			"retryOnFail": true,
 			"maxTries": 5,
 			"waitBetweenTries": 5000

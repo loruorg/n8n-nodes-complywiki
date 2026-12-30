@@ -11,10 +11,7 @@
 			"name": "Note",
 			"type": "n8n-nodes-base.stickyNote",
 			"typeVersion": 1,
-			"position": [
-				0,
-				-220
-			]
+			"position": [0, -220]
 		},
 		{
 			"parameters": {
@@ -26,10 +23,7 @@
 			"name": "Before a date",
 			"type": "n8n-nodes-complywiki.complyWikiTrigger",
 			"typeVersion": 1,
-			"position": [
-				0,
-				0
-			]
+			"position": [0, 0]
 		},
 		{
 			"parameters": {
@@ -51,10 +45,7 @@
 			"name": "Send message",
 			"type": "n8n-nodes-base.slack",
 			"typeVersion": 2.3,
-			"position": [
-				220,
-				0
-			],
+			"position": [220, 0],
 			"webhookId": "88ffd2f8-713f-54c2-8916-39223c194c3b"
 		}
 	],

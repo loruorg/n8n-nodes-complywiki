@@ -11,10 +11,7 @@
 			"name": "Note",
 			"type": "n8n-nodes-base.stickyNote",
 			"typeVersion": 1,
-			"position": [
-				0,
-				-280
-			]
+			"position": [0, -280]
 		},
 		{
 			"parameters": {},
@@ -22,10 +19,7 @@
 			"name": "Run by hand",
 			"type": "n8n-nodes-base.manualTrigger",
 			"typeVersion": 1,
-			"position": [
-				0,
-				0
-			]
+			"position": [0, 0]
 		},
 		{
 			"parameters": {
@@ -51,10 +45,7 @@
 			"name": "Issues so far",
 			"type": "n8n-nodes-base.github",
 			"typeVersion": 1.1,
-			"position": [
-				220,
-				0
-			],
+			"position": [220, 0],
 			"alwaysOutputData": true
 		},
 		{
@@ -69,10 +60,7 @@
 			"name": "SOC 2 checklist",
 			"type": "n8n-nodes-complywiki.complyWiki",
 			"typeVersion": 1,
-			"position": [
-				440,
-				0
-			],
+			"position": [440, 0],
 			"executeOnce": true
 		},
 		{
@@ -104,10 +92,7 @@
 			"name": "Only new items",
 			"type": "n8n-nodes-base.filter",
 			"typeVersion": 2.2,
-			"position": [
-				660,
-				0
-			]
+			"position": [660, 0]
 		},
 		{
 			"parameters": {
@@ -136,10 +121,7 @@
 			"name": "Create issue",
 			"type": "n8n-nodes-base.github",
 			"typeVersion": 1.1,
-			"position": [
-				880,
-				0
-			],
+			"position": [880, 0],
 			"retryOnFail": true,
 			"maxTries": 5,
 			"waitBetweenTries": 5000
