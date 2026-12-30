@@ -36,7 +36,9 @@ test('a checklist gives one item for each entry', async () => {
 		severity: null,
 		detail: 'Write it down.',
 		url: 'https://comply.wiki/soc-2#soc-2--scope',
+		sectionNotes: [],
 	});
+	assert.equal(items[2].sectionNotes[0].title, 'Only for customers');
 	assert.deepEqual(ids(items), ['scope', 'policies', 'tell']);
 });
 

@@ -48,13 +48,16 @@ A checklist item looks like this:
   "severity": null,
   "detail": "Identify risks to your objectives, rate them, and map each to the controls that address it. [...]",
   "url": "https://comply.wiki/soc-2#soc-2--risk-assessment",
+  "sectionNotes": [],
   "slug": "soc-2",
   "id": "risk-assessment",
   "kind": "checklist"
 }
 ```
 
-`item` must exist, `response` is the state it must be in, and `cite` is the clause. `slug` and `id` together identify an item. `detail` is Markdown.
+`item` must exist, `response` is the state it must be in, and `cite` is the clause. `slug` and `id` together identify an item. `detail` is Markdown. `sectionNotes` has the remarks of the site that change how the items of a section apply, each with `kind`, `title` and `body`.
+
+When a framework is missing from a shared control, it has no clause for it. An auditor can still ask.
 
 The framework fields list what is on the site now. With an expression, `soc-2` and `SOC 2` both work.
 

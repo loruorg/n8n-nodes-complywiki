@@ -54,6 +54,7 @@ export const FILES = {
 				id: 'breach',
 				title: 'A breach',
 				kind: 'incident',
+				notes: [{ kind: 'note', title: 'Only for customers', body: 'Not for a test account.' }],
 				items: [entry('tell', { severity: 'warning' })],
 			},
 		],

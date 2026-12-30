@@ -38,7 +38,8 @@ export const freePort = () =>
 /** Starts one version of n8n. With `clock`, the test can move its clock. */
 export async function start(version, { clock = false } = {}) {
 	const folder = await mkdtemp(join(tmpdir(), 'n8n-complywiki-'));
-	const nodes = join(folder, 'n8n', 'nodes');
+	const home = join(folder, 'home');
+	const nodes = join(home, '.n8n', 'nodes');
 	const target = join(nodes, 'node_modules', NAME);
 	await mkdir(target, { recursive: true });
 	await mkdir(join(folder, 'clock'));
@@ -68,15 +69,13 @@ export async function start(version, { clock = false } = {}) {
 		...(clock && { NODE_OPTIONS: '--require /clock/clock.cjs' }),
 	};
 	const container = `n8n-complywiki-${randomUUID().slice(0, 8)}`;
-	// The process runs as the owner of the folder.
-	const { uid, gid } = process.getuid
-		? { uid: process.getuid(), gid: process.getgid() }
-		: { uid: 1000, gid: 1000 };
+	// The process runs as the owner of its home folder, whose number differs between machines.
+	const user = `${process.getuid()}:${process.getgid()}`;
 	await exec('docker', [
 		...['run', '-d', '--label', 'fleet=1', '--network', 'host', '--name', container],
-		...['-u', `${uid}:${gid}`],
+		...['-u', user],
 		...Object.entries(env).flatMap(([name, value]) => ['-e', `${name}=${value}`]),
-		...['-v', `${join(folder, 'n8n')}:/home/node/.n8n`, '-v', `${join(folder, 'clock')}:/clock`],
+		...['-v', `${home}:/home/node`, '-v', `${join(folder, 'clock')}:/clock`],
 		`docker.n8n.io/n8nio/n8n:${version}`,
 	]);
 	const url = `http://127.0.0.1:${port}`;

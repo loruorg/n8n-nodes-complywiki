@@ -79,6 +79,7 @@ export const checklistOperations: Record<string, Operation> = {
 						severity: entry.severity ?? null,
 						detail: entry.detail ?? null,
 						url: entry.url,
+						sectionNotes: procedure.notes ?? [],
 						slug: framework.slug,
 						id: entry.id,
 						kind: procedure.kind,

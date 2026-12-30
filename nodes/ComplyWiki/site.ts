@@ -34,11 +34,19 @@ export interface ChecklistEntry {
 	url: string;
 }
 
+/** A remark that changes how the items of a section apply. The body is Markdown. */
+export interface Note {
+	kind: string;
+	title?: string;
+	body: string;
+}
+
 export interface Procedure {
 	id: string;
 	title: string;
 	kind: Kind;
 	items: ChecklistEntry[];
+	notes?: Note[];
 }
 
 export type FrameworkPage = Framework & { procedures: Procedure[] };

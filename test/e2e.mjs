@@ -98,6 +98,11 @@ export async function tests(server) {
 			const [first] = page.procedures;
 			assert.equal(items[0].section, first.title);
 			assert.equal(items[0].url, first.items[0].url);
+			const notes = page.procedures.flatMap((part) => part.items.map(() => part.notes ?? []));
+			assert.deepEqual(
+				items.map(({ sectionNotes }) => sectionNotes),
+				notes,
+			);
 
 			const some = { framework: '={{ $json.name }}', kind: 'incident', severity: 'warning' };
 			const found = await run(node('checklist', 'get', some), [{ name: 'GDPR' }, { name: 'soc2' }]);
