@@ -5,7 +5,7 @@
 - `comply.wiki` gets a checklist with one n8n item for each checklist item, so you can send it to your issue tracker or a sheet. It also gets the facts of a framework, the controls that several frameworks share, and the dates ahead. An AI agent can use it as a tool.
 - `comply.wiki Trigger` starts a workflow some days before a compliance date.
 
-![A workflow in n8n that gets the SOC 2 checklist from comply.wiki, with the items in a table](https://raw.githubusercontent.com/loruorg/n8n-nodes-complywiki/main/store/checklist.png)
+![A workflow in n8n that makes a GitHub issue for each SOC 2 item of comply.wiki, with the items in a table](https://raw.githubusercontent.com/loruorg/n8n-nodes-complywiki/main/store/checklist.png)
 
 ## Install
 
