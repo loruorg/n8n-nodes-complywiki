@@ -3,6 +3,8 @@
 const { readFileSync } = require('node:fs');
 
 const RealDate = Date;
+// A library in n8n replaces Date.now, so the first one is kept.
+const realNow = Date.now;
 let offset = 0;
 const read = () => {
 	offset = Number(readFileSync('/clock/offset', 'utf8'));
@@ -10,7 +12,7 @@ const read = () => {
 read();
 setInterval(read, 100).unref();
 
-const now = () => RealDate.now() + offset;
+const now = () => realNow() + offset;
 globalThis.Date = new Proxy(RealDate, {
 	apply: () => new RealDate(now()).toString(),
 	construct: (target, args, self) =>

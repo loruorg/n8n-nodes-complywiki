@@ -14,6 +14,7 @@ const framework = (slug, designation) => ({
 	designation,
 	fullName: `${designation} in full`,
 	url: `${URL_OF}/${slug}`,
+	json: `${URL_OF}/api/${slug}.json`,
 });
 const soc2 = framework('soc-2', 'SOC 2');
 const pci = framework('pci-dss', 'PCI DSS');
@@ -117,7 +118,8 @@ export function n8n(parameters, { files = FILES, requests = [], ...more } = {}) 
 				if (files instanceof Error) throw files;
 				return files[name];
 			},
-			returnJsonArray: (data) => [data].flat().map((json) => ({ json })),
+			returnJsonArray: (data) =>
+				[data].flat().map((entry) => (entry.json ? { ...entry } : { json: entry })),
 			constructExecutionMetaData: (items, { itemData }) =>
 				items.map((item) => ({ ...item, pairedItem: itemData })),
 			...more.helpers,

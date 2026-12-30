@@ -11,7 +11,10 @@
 			"name": "Note",
 			"type": "n8n-nodes-base.stickyNote",
 			"typeVersion": 1,
-			"position": [0, -240]
+			"position": [
+				0,
+				-240
+			]
 		},
 		{
 			"parameters": {},
@@ -19,7 +22,10 @@
 			"name": "Run by hand",
 			"type": "n8n-nodes-base.manualTrigger",
 			"typeVersion": 1,
-			"position": [0, 0]
+			"position": [
+				0,
+				0
+			]
 		},
 		{
 			"parameters": {
@@ -33,7 +39,10 @@
 			"name": "SOC 2 checklist",
 			"type": "n8n-nodes-complywiki.complyWiki",
 			"typeVersion": 1,
-			"position": [220, 0]
+			"position": [
+				220,
+				0
+			]
 		},
 		{
 			"parameters": {
@@ -51,14 +60,17 @@
 				},
 				"summary": "={{ $json.framework }}: {{ $json.item }}",
 				"additionalFields": {
-					"description": "={{ $json.detail ?? '' }}\n\nRequired state: {{ $json.response }}\nSection: {{ $json.section }}{{ $json.cite ? `\\nClause: ${$json.cite}` : '' }}\n\n{{ $json.url }}"
+					"description": "={{ ($json.detail ?? '').replace(/\\*\\*/g, '*').replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '[$1|$2]') }}\n\nRequired state: {{ $json.response }}\nSection: {{ $json.section }}{{ $json.cite ? `\\nClause: ${$json.cite}` : '' }}\n\n{{ $json.url }}"
 				}
 			},
 			"id": "32c9d350-e9cb-59f2-8f8a-b74a322dbeea",
 			"name": "Create issue",
 			"type": "n8n-nodes-base.jira",
 			"typeVersion": 1,
-			"position": [440, 0],
+			"position": [
+				440,
+				0
+			],
 			"retryOnFail": true,
 			"maxTries": 5,
 			"waitBetweenTries": 5000

@@ -64,7 +64,7 @@ test('a framework comes without its checklist, or with it', async () => {
 	assert.equal('procedures' in bare, false);
 	const [full] = await run('framework', 'get', { framework: 'soc-2', includeChecklist: true });
 	assert.equal(full.procedures.length, 2);
-	assert.equal((await run('framework', 'getAll')).length, 3);
+	assert.deepEqual(await run('framework', 'getAll'), FILES.frameworks.frameworks);
 	assert.equal((await run('framework', 'getAll', { returnAll: false, limit: 2 })).length, 2);
 });
 

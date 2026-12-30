@@ -10,10 +10,12 @@ if (!version) {
 	console.error('Give a version of n8n, such as stable.');
 	process.exit(1);
 }
+const CLOCK_TESTS = ['noticesOverDays', 'siteIsDown'];
 const isWanted = (name) => only.length === 0 || only.includes(name);
 
 /** Runs the tests of one file in their own n8n, and returns how many failed. */
 async function suite({ tests }, { clock }) {
+	if (only.length > 0 && !only.some((name) => CLOCK_TESTS.includes(name) === clock)) return 0;
 	const server = await start(version, { clock });
 	let failures = 0;
 	const report = async (name, test) => {
@@ -33,8 +35,11 @@ async function suite({ tests }, { clock }) {
 		// The tests that move the clock share it, so they go one after the other.
 		if (clock) for (const entry of list) await report(...entry);
 		else await Promise.all(list.map((entry) => report(...entry)));
-		if (failures > 0) console.error((await server.log()).split('\n').slice(-40).join('\n'));
+	} catch (error) {
+		failures++;
+		console.error(error);
 	} finally {
+		if (failures > 0) console.error((await server.log()).split('\n').slice(-40).join('\n'));
 		await server.stop();
 	}
 	return failures;

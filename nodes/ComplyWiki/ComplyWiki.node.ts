@@ -107,7 +107,9 @@ export class ComplyWiki implements INodeType {
 		for (let item = 0; item < this.getInputData().length; item++) {
 			try {
 				const all = await site.frameworks();
-				const result = this.helpers.returnJsonArray(await run({ context: this, item, site, all }));
+				// Not returnJsonArray: it takes the field `json` of a framework for the item itself.
+				const entries = [await run({ context: this, item, site, all })].flat();
+				const result = entries.map((json) => ({ json }));
 				output.push(...this.helpers.constructExecutionMetaData(result, { itemData: { item } }));
 			} catch (error) {
 				if (!this.continueOnFail()) {

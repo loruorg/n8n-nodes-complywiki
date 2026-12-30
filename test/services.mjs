@@ -45,6 +45,7 @@ export async function github() {
 export async function jira() {
 	const issues = [];
 	const server = await serve((method, url, body) => {
+		if (url.pathname.endsWith('/issuetype')) return [200, [{ id: '10002', subtask: false }]];
 		if (method !== 'POST' || !url.pathname.endsWith('/issue')) return [404, {}];
 		issues.push(body.fields);
 		return [201, { id: String(issues.length), key: `SEC-${issues.length}` }];
