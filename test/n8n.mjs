@@ -63,7 +63,6 @@ export async function start(version, { clock = false } = {}) {
 		N8N_DIAGNOSTICS_ENABLED: false,
 		N8N_VERSION_NOTIFICATIONS_ENABLED: false,
 		N8N_SECURE_COOKIE: false,
-		N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE: true,
 		EXECUTIONS_DATA_PRUNE: false,
 		GENERIC_TIMEZONE: 'Etc/UTC',
 		...(clock && { NODE_OPTIONS: '--require /clock/clock.cjs' }),
