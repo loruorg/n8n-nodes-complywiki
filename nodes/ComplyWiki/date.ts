@@ -48,12 +48,12 @@ export const dateFields: INodeProperties[] = [
 export function dateItem(entry: ComplianceDate, today: string) {
 	return {
 		framework: entry.designation,
-		slug: entry.slug,
 		date: entry.date,
 		daysUntil: daysBetween(today, entry.date),
 		label: entry.label,
 		tentative: entry.tentative,
 		url: entry.url,
+		slug: entry.slug,
 	};
 }
 

@@ -117,14 +117,14 @@ export async function start(version, { clock = false } = {}) {
 
 export async function connect(url) {
 	let cookie = '';
-	async function call(method, path, body, { allowFailure = false } = {}) {
+	async function call(method, path, body, { allowed = [] } = {}) {
 		const response = await fetch(`${url}/rest${path}`, {
 			method,
 			headers: { 'content-type': 'application/json', cookie, 'browser-id': 'test' },
 			body: body && JSON.stringify(body),
 		});
 		const text = await response.text();
-		if (!response.ok && allowFailure) return null;
+		if (allowed.includes(response.status)) return null;
 		assert.ok(response.ok, `${method} ${path}: ${response.status} ${text.slice(0, 500)}`);
 		const set = response.headers.getSetCookie().map((value) => value.split(';')[0]);
 		if (set.length > 0) cookie = set.join('; ');
@@ -132,7 +132,7 @@ export async function connect(url) {
 	}
 
 	const names = { firstName: 'Test', lastName: 'Owner' };
-	const isNew = await call('POST', '/owner/setup', { ...OWNER, ...names }, { allowFailure: true });
+	const isNew = await call('POST', '/owner/setup', { ...OWNER, ...names }, { allowed: [400] });
 	if (!isNew) await call('POST', '/login', { ...OWNER, emailOrLdapLoginId: OWNER.email });
 
 	async function create(name, nodes, connections) {
@@ -143,7 +143,7 @@ export async function connect(url) {
 		const { versionId } = await call('GET', `/workflows/${id}`);
 		const path = `/workflows/${id}/${active ? 'activate' : 'deactivate'}`;
 		// n8n 1 has no such request.
-		(await call('POST', path, { versionId }, { allowFailure: true })) ??
+		(await call('POST', path, { versionId }, { allowed: [404] })) ??
 			(await call('PATCH', `/workflows/${id}`, { active, versionId }));
 	}
 
@@ -157,10 +157,11 @@ export async function connect(url) {
 
 	return {
 		call,
-		credential: async (type, data) => ({
-			id: (await call('POST', '/credentials', { name: type, type, data })).id,
-			name: type,
-		}),
+		credential: async (type, data) => {
+			const body = { name: type, type, data };
+			const { id } = await inTurn(() => call('POST', '/credentials', body));
+			return { id, name: type };
+		},
 		create: (...args) => inTurn(() => create(...args)),
 		setActive: (...args) => inTurn(() => setActive(...args)),
 		/** The finished executions of a workflow with the output of a node, oldest first. */

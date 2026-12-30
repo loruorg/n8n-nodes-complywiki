@@ -72,16 +72,16 @@ export const checklistOperations: Record<string, Operation> = {
 					.filter((entry) => severity === 'any' || entry.severity === severity)
 					.map((entry) => ({
 						framework: framework.designation,
-						slug: framework.slug,
 						section: procedure.title,
-						kind: procedure.kind,
-						id: entry.id,
 						item: entry.item,
 						response: entry.response,
 						cite: entry.cite ?? null,
 						severity: entry.severity ?? null,
 						detail: entry.detail ?? null,
 						url: entry.url,
+						slug: framework.slug,
+						id: entry.id,
+						kind: procedure.kind,
 					})),
 			);
 	},

@@ -42,16 +42,16 @@ A checklist item looks like this:
 ```json
 {
   "framework": "SOC 2",
-  "slug": "soc-2",
   "section": "Before the observation window opens",
-  "kind": "checklist",
-  "id": "risk-assessment",
   "item": "Documented risk assessment",
   "response": "Complete",
   "cite": "CC3",
   "severity": null,
   "detail": "Identify risks to your objectives, rate them, and map each to the controls that address it. [...]",
-  "url": "https://comply.wiki/soc-2#soc-2--risk-assessment"
+  "url": "https://comply.wiki/soc-2#soc-2--risk-assessment",
+  "slug": "soc-2",
+  "id": "risk-assessment",
+  "kind": "checklist"
 }
 ```
 
