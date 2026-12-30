@@ -1,0 +1,155 @@
+{
+	"name": "Make a Linear issue for each SOC 2 checklist item, without duplicates",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## Set up\n1. Add your Linear credential to **Issues so far** and **Create issue**, and choose the team.\n2. For a different framework, change it in **SOC 2 checklist**.\n\nRun it again at any time. It makes issues only for the items that have none. It finds an item by the comply.wiki link in the description, so keep the link in the issues.",
+				"width": 460,
+				"height": 220
+			},
+			"id": "e4de98d4-bdf1-5fb6-82d9-641b7015dc22",
+			"name": "Note",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [0, -260]
+		},
+		{
+			"parameters": {},
+			"id": "43de8e7f-8762-5f85-81ed-91c3208a6b38",
+			"name": "Run by hand",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"authentication": "apiToken",
+				"resource": "issue",
+				"operation": "getAll",
+				"returnAll": true
+			},
+			"id": "31672a10-68db-5dc1-85bc-49d704c61d3a",
+			"name": "Issues so far",
+			"type": "n8n-nodes-base.linear",
+			"typeVersion": 1.1,
+			"position": [220, 0],
+			"alwaysOutputData": true
+		},
+		{
+			"parameters": {
+				"resource": "checklist",
+				"operation": "get",
+				"framework": "soc-2",
+				"kind": "checklist",
+				"severity": "any"
+			},
+			"id": "0409fa9a-5adc-52e8-8e0a-2e141530050e",
+			"name": "SOC 2 checklist",
+			"type": "n8n-nodes-complywiki.complyWiki",
+			"typeVersion": 1,
+			"position": [440, 0],
+			"executeOnce": true
+		},
+		{
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict",
+						"version": 2
+					},
+					"conditions": [
+						{
+							"id": "fe5f2fdf-6b89-5aa0-8db3-a25c91577a67",
+							"leftValue": "={{ $('Issues so far').all().some(({ json }) => (json.description ?? '').split(/[\\s<>()\\[\\]]+/).includes($json.url)) }}",
+							"rightValue": "",
+							"operator": {
+								"type": "boolean",
+								"operation": "false",
+								"singleValue": true
+							}
+						}
+					],
+					"combinator": "and"
+				},
+				"options": {}
+			},
+			"id": "00dd3958-80ec-5a3b-8cea-6c617138a2cb",
+			"name": "Only new items",
+			"type": "n8n-nodes-base.filter",
+			"typeVersion": 2.2,
+			"position": [660, 0]
+		},
+		{
+			"parameters": {
+				"authentication": "apiToken",
+				"resource": "issue",
+				"operation": "create",
+				"teamId": "",
+				"title": "={{ $json.framework }}: {{ $json.item }}",
+				"additionalFields": {
+					"description": "={{ $json.detail ?? '' }}\n\nRequired state: {{ $json.response }}\nSection: {{ $json.section }}{{ $json.cite ? `\\nClause: ${$json.cite}` : '' }}\n\n{{ $json.url }}"
+				}
+			},
+			"id": "05f896b1-3881-526d-8574-0048130d535c",
+			"name": "Create issue",
+			"type": "n8n-nodes-base.linear",
+			"typeVersion": 1.1,
+			"position": [880, 0],
+			"retryOnFail": true,
+			"maxTries": 5,
+			"waitBetweenTries": 5000
+		}
+	],
+	"connections": {
+		"Run by hand": {
+			"main": [
+				[
+					{
+						"node": "Issues so far",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Issues so far": {
+			"main": [
+				[
+					{
+						"node": "SOC 2 checklist",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"SOC 2 checklist": {
+			"main": [
+				[
+					{
+						"node": "Only new items",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Only new items": {
+			"main": [
+				[
+					{
+						"node": "Create issue",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {}
+}

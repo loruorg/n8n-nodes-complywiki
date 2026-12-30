@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-complywiki.complyWikiTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity"],
+	"alias": ["compliance", "deadline", "reminder", "audit", "GRC"],
+	"resources": {
+		"primaryDocumentation": [{ "url": "https://comply.wiki/integrations/n8n" }]
+	}
+}

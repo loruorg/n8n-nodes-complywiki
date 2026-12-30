@@ -1,0 +1,95 @@
+{
+	"name": "Make a Jira issue for each SOC 2 checklist item",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## Set up\n1. Add your Jira credential to **Create issue**, then choose the project and the issue type.\n2. For a different framework, change it in **SOC 2 checklist**.\n\nRun it one time. A second run makes all the issues again.",
+				"width": 460,
+				"height": 200
+			},
+			"id": "5596cc9d-6b81-5b14-8fc7-727571725ec4",
+			"name": "Note",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [0, -240]
+		},
+		{
+			"parameters": {},
+			"id": "2d774a06-1782-55d3-8588-eb143aed40c1",
+			"name": "Run by hand",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "checklist",
+				"operation": "get",
+				"framework": "soc-2",
+				"kind": "checklist",
+				"severity": "any"
+			},
+			"id": "566de510-5c3a-5ed6-885d-47ea2a17381b",
+			"name": "SOC 2 checklist",
+			"type": "n8n-nodes-complywiki.complyWiki",
+			"typeVersion": 1,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"resource": "issue",
+				"operation": "create",
+				"project": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"issueType": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"summary": "={{ $json.framework }}: {{ $json.item }}",
+				"additionalFields": {
+					"description": "={{ $json.detail ?? '' }}\n\nRequired state: {{ $json.response }}\nSection: {{ $json.section }}{{ $json.cite ? `\\nClause: ${$json.cite}` : '' }}\n\n{{ $json.url }}"
+				}
+			},
+			"id": "32c9d350-e9cb-59f2-8f8a-b74a322dbeea",
+			"name": "Create issue",
+			"type": "n8n-nodes-base.jira",
+			"typeVersion": 1,
+			"position": [440, 0],
+			"retryOnFail": true,
+			"maxTries": 5,
+			"waitBetweenTries": 5000
+		}
+	],
+	"connections": {
+		"Run by hand": {
+			"main": [
+				[
+					{
+						"node": "SOC 2 checklist",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"SOC 2 checklist": {
+			"main": [
+				[
+					{
+						"node": "Create issue",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {}
+}

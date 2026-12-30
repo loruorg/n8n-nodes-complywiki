@@ -1,0 +1,69 @@
+{
+	"name": "n8n-nodes-complywiki",
+	"version": "1.0.0",
+	"description": "n8n nodes for comply.wiki, a free reference to 12 compliance frameworks: get the SOC 2, ISO 27001, GDPR, HIPAA or PCI DSS checklist as items, the controls that frameworks share and the dates ahead, and start a workflow before a compliance date",
+	"license": "MIT",
+	"homepage": "https://comply.wiki/integrations/n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"comply.wiki",
+		"compliance",
+		"soc2",
+		"iso27001",
+		"gdpr",
+		"hipaa",
+		"pci-dss",
+		"eu-ai-act",
+		"dora",
+		"nist-csf",
+		"checklist",
+		"deadlines",
+		"grc"
+	],
+	"author": {
+		"name": "comply.wiki",
+		"email": "corrections@comply.wiki",
+		"url": "https://comply.wiki"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/loruorg/n8n-nodes-complywiki.git"
+	},
+	"bugs": {
+		"url": "https://github.com/loruorg/n8n-nodes-complywiki/issues",
+		"email": "corrections@comply.wiki"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"lint": "n8n-node lint",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"test": "node --test test/*.test.mjs"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [],
+		"nodes": [
+			"dist/nodes/ComplyWiki/ComplyWiki.node.js",
+			"dist/nodes/ComplyWikiTrigger/ComplyWikiTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.7.4",
+		"@types/node": "^22.0.0",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

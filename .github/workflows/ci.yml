@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      - run: npm pack --dry-run
+
+  n8n:
+    name: n8n ${{ matrix.n8n }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        # The newest release of each major version that n8n supports.
+        n8n: [stable, '2', '1']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install, and pull the image at the same time
+        run: |
+          docker pull -q docker.n8n.io/n8nio/n8n:${{ matrix.n8n }} & image=$!
+          npm ci
+          wait $image
+      - run: npm run build
+      - run: node test/run.mjs ${{ matrix.n8n }}

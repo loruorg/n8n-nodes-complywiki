@@ -1,0 +1,180 @@
+{
+	"name": "Make a GitHub issue for each SOC 2 checklist item, without duplicates",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## Set up\n1. Add your GitHub credential to **Issues so far** and **Create issue**, and choose the same repository in both.\n2. For a different framework, change it in **SOC 2 checklist**.\n\nRun it again at any time. It makes issues only for the items that have none, open or closed. It finds an item by the comply.wiki link in the text and the label `comply.wiki`, so keep both in the issues.",
+				"width": 460,
+				"height": 240
+			},
+			"id": "313ebd07-6b13-5183-8a6c-43036e03e441",
+			"name": "Note",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [0, -280]
+		},
+		{
+			"parameters": {},
+			"id": "47fa8e47-c7a3-5c3b-88d3-a24f40e50933",
+			"name": "Run by hand",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "repository",
+				"operation": "getIssues",
+				"owner": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"repository": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"returnAll": true,
+				"getRepositoryIssuesFilters": {
+					"labels": "comply.wiki",
+					"state": "all"
+				}
+			},
+			"id": "5f0aa3c2-3c65-50bc-8a6a-12f04f8ce170",
+			"name": "Issues so far",
+			"type": "n8n-nodes-base.github",
+			"typeVersion": 1.1,
+			"position": [220, 0],
+			"alwaysOutputData": true
+		},
+		{
+			"parameters": {
+				"resource": "checklist",
+				"operation": "get",
+				"framework": "soc-2",
+				"kind": "checklist",
+				"severity": "any"
+			},
+			"id": "d617caf9-cf17-5a3a-8060-be3c68c93ed9",
+			"name": "SOC 2 checklist",
+			"type": "n8n-nodes-complywiki.complyWiki",
+			"typeVersion": 1,
+			"position": [440, 0],
+			"executeOnce": true
+		},
+		{
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": true,
+						"leftValue": "",
+						"typeValidation": "strict",
+						"version": 2
+					},
+					"conditions": [
+						{
+							"id": "fe5f2fdf-6b89-5aa0-8db3-a25c91577a67",
+							"leftValue": "={{ $('Issues so far').all().some(({ json }) => (json.body ?? '').split(/[\\s<>()\\[\\]]+/).includes($json.url)) }}",
+							"rightValue": "",
+							"operator": {
+								"type": "boolean",
+								"operation": "false",
+								"singleValue": true
+							}
+						}
+					],
+					"combinator": "and"
+				},
+				"options": {}
+			},
+			"id": "8c7273ec-4edd-5a60-8d86-8338d9c06c19",
+			"name": "Only new items",
+			"type": "n8n-nodes-base.filter",
+			"typeVersion": 2.2,
+			"position": [660, 0]
+		},
+		{
+			"parameters": {
+				"resource": "issue",
+				"operation": "create",
+				"owner": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"repository": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"title": "={{ $json.framework }}: {{ $json.item }}",
+				"body": "={{ $json.detail ?? '' }}\n\nRequired state: {{ $json.response }}\nSection: {{ $json.section }}{{ $json.cite ? `\\nClause: ${$json.cite}` : '' }}\n\n{{ $json.url }}",
+				"labels": [
+					{
+						"label": "comply.wiki"
+					}
+				],
+				"assignees": []
+			},
+			"id": "6b6d6fec-a4bb-5844-8267-016a0ae4ddab",
+			"name": "Create issue",
+			"type": "n8n-nodes-base.github",
+			"typeVersion": 1.1,
+			"position": [880, 0],
+			"retryOnFail": true,
+			"maxTries": 5,
+			"waitBetweenTries": 5000
+		}
+	],
+	"connections": {
+		"Run by hand": {
+			"main": [
+				[
+					{
+						"node": "Issues so far",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Issues so far": {
+			"main": [
+				[
+					{
+						"node": "SOC 2 checklist",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"SOC 2 checklist": {
+			"main": [
+				[
+					{
+						"node": "Only new items",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Only new items": {
+			"main": [
+				[
+					{
+						"node": "Create issue",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {}
+}

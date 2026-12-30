@@ -1,0 +1,69 @@
+{
+	"name": "Send a Slack message before each compliance date",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## Set up\n1. In **Before a date**, choose your frameworks and the days before.\n2. Add your Slack credential to **Send message**, and choose the channel.\n3. Publish the workflow.",
+				"width": 460,
+				"height": 180
+			},
+			"id": "db7ae3a5-30e2-5f0b-80f5-3b185135c869",
+			"name": "Note",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [0, -220]
+		},
+		{
+			"parameters": {
+				"frameworks": [],
+				"daysBefore": "90, 30, 7",
+				"hour": 9
+			},
+			"id": "bbebf044-baeb-5a0b-87ec-1d8af3ddfaa3",
+			"name": "Before a date",
+			"type": "n8n-nodes-complywiki.complyWikiTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "message",
+				"operation": "post",
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"messageType": "text",
+				"text": "={{ $json.framework }}, {{ $json.date }} ({{ $json.daysUntil === 0 ? 'today' : $json.daysUntil === 1 ? 'tomorrow' : `in ${$json.daysUntil} days` }}): {{ $json.label }}{{ $json.tentative ? ' (this date can change)' : '' }}\n{{ $json.url }}",
+				"otherOptions": {
+					"includeLinkToWorkflow": false
+				}
+			},
+			"id": "3b896de0-bd68-589c-854b-c220448c4cb8",
+			"name": "Send message",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.3,
+			"position": [220, 0],
+			"webhookId": "88ffd2f8-713f-54c2-8916-39223c194c3b"
+		}
+	],
+	"connections": {
+		"Before a date": {
+			"main": [
+				[
+					{
+						"node": "Send message",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {}
+}
