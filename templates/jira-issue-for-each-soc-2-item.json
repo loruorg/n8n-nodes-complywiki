@@ -5,13 +5,13 @@
 			"parameters": {
 				"content": "## Set up\n1. Add your Jira credential to **Create issue**, then choose the project and the issue type.\n2. For a different framework, change it in **SOC 2 checklist**.\n\nRun it one time. A second run makes all the issues again.",
 				"width": 460,
-				"height": 200
+				"height": 170
 			},
 			"id": "5596cc9d-6b81-5b14-8fc7-727571725ec4",
 			"name": "Note",
 			"type": "n8n-nodes-base.stickyNote",
 			"typeVersion": 1,
-			"position": [0, -240]
+			"position": [0, -210]
 		},
 		{
 			"parameters": {},

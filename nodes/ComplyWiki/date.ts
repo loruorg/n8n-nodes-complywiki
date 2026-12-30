@@ -1,7 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 
 import { clock, daysBetween } from './days';
-import { pick, words } from './frameworks';
+import { frameworksField, pick, words } from './frameworks';
 import { limited, limitFields, on, type Operation } from './operation';
 import type { ComplianceDate } from './site';
 
@@ -22,6 +22,7 @@ export const dateFields: INodeProperties[] = [
 		],
 		default: 'getAll',
 	},
+	{ ...frameworksField, displayOptions: on('date', ['getAll']) },
 	{
 		displayName: 'Days Ahead',
 		name: 'daysAhead',

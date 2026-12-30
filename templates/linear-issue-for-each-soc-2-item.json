@@ -5,13 +5,13 @@
 			"parameters": {
 				"content": "## Set up\n1. Add your Linear credential to **Issues so far** and **Create issue**, and choose the team.\n2. For a different framework, change it in **SOC 2 checklist**.\n\nRun it again at any time. It makes issues only for the items that have none. It finds an item by the comply.wiki link in the description, so keep the link in the issues.",
 				"width": 460,
-				"height": 220
+				"height": 190
 			},
 			"id": "e4de98d4-bdf1-5fb6-82d9-641b7015dc22",
 			"name": "Note",
 			"type": "n8n-nodes-base.stickyNote",
 			"typeVersion": 1,
-			"position": [0, -260]
+			"position": [0, -230]
 		},
 		{
 			"parameters": {},

@@ -1,7 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-import { pick, words } from './frameworks';
-import { limited, limitFields, type Operation } from './operation';
+import { frameworksField, pick, words } from './frameworks';
+import { limited, limitFields, on, type Operation } from './operation';
 
 export const sharedControlFields: INodeProperties[] = [
 	{
@@ -21,6 +21,7 @@ export const sharedControlFields: INodeProperties[] = [
 		],
 		default: 'getAll',
 	},
+	{ ...frameworksField, displayOptions: on('sharedControl', ['getAll']) },
 	...limitFields('sharedControl'),
 ];
 

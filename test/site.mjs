@@ -120,8 +120,6 @@ export function n8n(parameters, { files = FILES, requests = [], ...more } = {}) 
 			},
 			returnJsonArray: (data) =>
 				[data].flat().map((entry) => (entry.json ? { ...entry } : { json: entry })),
-			constructExecutionMetaData: (items, { itemData }) =>
-				items.map((item) => ({ ...item, pairedItem: itemData })),
 			...more.helpers,
 		},
 		...more.context,

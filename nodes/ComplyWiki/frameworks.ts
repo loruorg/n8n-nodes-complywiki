@@ -2,6 +2,17 @@ import { NodeOperationError, type INodeProperties, type INodePropertyOptions } f
 
 import { openSite, type Context, type Framework } from './site';
 
+export const frameworkField: INodeProperties = {
+	displayName: 'Framework Name or ID',
+	name: 'framework',
+	type: 'options',
+	typeOptions: { loadOptionsMethod: 'getFrameworks' },
+	default: '',
+	required: true,
+	description:
+		'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+};
+
 /** The field for one or more frameworks, in both nodes. */
 export const frameworksField: INodeProperties = {
 	displayName: 'Framework Names or IDs',

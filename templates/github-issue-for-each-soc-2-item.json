@@ -5,13 +5,13 @@
 			"parameters": {
 				"content": "## Set up\n1. Add your GitHub credential to **Issues so far** and **Create issue**, and choose the same repository in both.\n2. For a different framework, change it in **SOC 2 checklist**.\n\nRun it again at any time. It makes issues only for the items that have none, open or closed. It finds an item by the comply.wiki link in the text and the label `comply.wiki`, so keep both in the issues.",
 				"width": 460,
-				"height": 240
+				"height": 200
 			},
 			"id": "313ebd07-6b13-5183-8a6c-43036e03e441",
 			"name": "Note",
 			"type": "n8n-nodes-base.stickyNote",
 			"typeVersion": 1,
-			"position": [0, -280]
+			"position": [0, -240]
 		},
 		{
 			"parameters": {},

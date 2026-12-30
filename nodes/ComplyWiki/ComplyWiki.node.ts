@@ -12,7 +12,7 @@ import {
 import { checklistFields, checklistOperations } from './checklist';
 import { dateFields, dateOperations } from './date';
 import { frameworkFields, frameworkOperations } from './framework';
-import { frameworkOptions, frameworksField } from './frameworks';
+import { frameworkOptions } from './frameworks';
 import type { Operation } from './operation';
 import { sharedControlFields, sharedControlOperations } from './sharedControl';
 import { openSite } from './site';
@@ -67,21 +67,6 @@ export class ComplyWiki implements INodeType {
 				],
 				default: 'checklist',
 			},
-			{
-				displayName: 'Framework Name or ID',
-				name: 'framework',
-				type: 'options',
-				typeOptions: { loadOptionsMethod: 'getFrameworks' },
-				default: '',
-				required: true,
-				description:
-					'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
-				displayOptions: { show: { resource: ['checklist', 'framework'], operation: ['get'] } },
-			},
-			{
-				...frameworksField,
-				displayOptions: { show: { resource: ['date', 'sharedControl'] } },
-			},
 			...checklistFields,
 			...dateFields,
 			...frameworkFields,
@@ -107,10 +92,9 @@ export class ComplyWiki implements INodeType {
 		for (let item = 0; item < this.getInputData().length; item++) {
 			try {
 				const all = await site.frameworks();
-				// Not returnJsonArray: it takes the field `json` of a framework for the item itself.
 				const entries = [await run({ context: this, item, site, all })].flat();
-				const result = entries.map((json) => ({ json }));
-				output.push(...this.helpers.constructExecutionMetaData(result, { itemData: { item } }));
+				// Not with returnJsonArray: it takes the field `json` of a framework for the item itself.
+				output.push(...entries.map((json) => ({ json, pairedItem: { item } })));
 			} catch (error) {
 				if (!this.continueOnFail()) {
 					throw new NodeOperationError(this.getNode(), error as Error, { itemIndex: item });

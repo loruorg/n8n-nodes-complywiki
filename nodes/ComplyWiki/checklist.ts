@@ -1,6 +1,6 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-import { pick } from './frameworks';
+import { frameworkField, pick } from './frameworks';
 import { on, type Operation } from './operation';
 
 export const checklistFields: INodeProperties[] = [
@@ -21,6 +21,7 @@ export const checklistFields: INodeProperties[] = [
 		],
 		default: 'get',
 	},
+	{ ...frameworkField, displayOptions: on('checklist', ['get']) },
 	{
 		displayName: 'Items',
 		name: 'kind',
