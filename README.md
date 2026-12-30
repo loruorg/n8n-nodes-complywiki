@@ -19,8 +19,7 @@ npm ci && npm run build && npm pack
 Then install the `.tgz` file in the folder of n8n's community nodes, and restart n8n:
 
 ```sh
-mkdir -p ~/.n8n/nodes && cd ~/.n8n/nodes
-npm install /path/to/n8n-nodes-complywiki-1.0.0.tgz
+npm install --prefix ~/.n8n/nodes --omit=peer ./n8n-nodes-complywiki-1.0.0.tgz
 ```
 
 In Docker, `~/.n8n` is `/home/node/.n8n` in the container.
